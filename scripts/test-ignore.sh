@@ -8,7 +8,7 @@ git init -q
 git config user.name Fixture
 git config user.email fixture@example.invalid
 git commit -qm base --allow-empty
-export CACHED_COMMIT=HEAD~1 COMMIT_REF=HEAD
+export CACHED_COMMIT_REF=HEAD~1 COMMIT_REF=HEAD
 for file in docs/notes.md e2e/check.ts README.md src/main.tsx public/favicon.svg package-lock.json package.json vite.config.ts tsconfig.app.json scripts/write-release.mjs netlify.toml index.html; do
   mkdir -p "$(dirname "$file")"
   echo changed > "$file"
@@ -19,5 +19,5 @@ for file in docs/notes.md e2e/check.ts README.md src/main.tsx public/favicon.svg
     *) if sh "$rule"; then echo "Unexpected skip for $file"; exit 1; fi ;;
   esac
 done
-if CACHED_COMMIT= sh "$rule" || COMMIT_REF=missing sh "$rule" 2>/dev/null; then exit 1; fi
+if CACHED_COMMIT_REF=HEAD sh "$rule" || CACHED_COMMIT_REF= sh "$rule" || COMMIT_REF=missing sh "$rule" 2>/dev/null; then exit 1; fi
 echo 'Build input checks passed'
