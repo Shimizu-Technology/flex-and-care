@@ -1,6 +1,6 @@
 import { BookOpenCheck, Check, ChevronRight, CircleDotDashed, Clock3, FileSearch, Users } from 'lucide-react'
 import { useState } from 'react'
-import { reviewRecords } from '../data/careGuidance'
+import { guidance, reviewRecords } from '../data/careGuidance'
 
 const statusIcon = {
   Published: Check,
@@ -11,6 +11,7 @@ const statusIcon = {
 export function ReviewView() {
   const [selected, setSelected] = useState(reviewRecords[0].id)
   const activeRecord = reviewRecords.find((record) => record.id === selected) ?? reviewRecords[0]
+  const article = guidance.find(item => item.id === selected)
   const StatusIcon = statusIcon[activeRecord.status]
   const isPublished = activeRecord.status === 'Published'
 
@@ -32,7 +33,7 @@ export function ReviewView() {
         <div className="review-list">
           <div className="review-list__heading">
             <span>Content queue</span>
-            <small>Updated Aug 17</small>
+            <small>Sample records</small>
           </div>
           {reviewRecords.map((record) => {
             const Icon = statusIcon[record.status]
@@ -68,6 +69,12 @@ export function ReviewView() {
             <div><FileSearch size={18} /><span><small>Source records</small><strong>{activeRecord.sourceCount} linked</strong></span></div>
           </div>
 
+          {article && <section className="draft-review">
+            <h3>Sample for review</h3>
+            <p>{article.question}</p>
+            <p>{article.summary}</p>
+            {article.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.organization} ↗</a>)}
+          </section>}
           <div className="content-checks">
             <h3>{isPublished ? 'Publication checks' : 'Before this answer is published'}</h3>
             <ul>

@@ -5,7 +5,7 @@ test('shows a source-backed answer from a suggested question', async ({ page }) 
   await expect(page.getByRole('button', { name: 'Content review' })).toHaveCount(0)
   await page.getByRole('button', { name: /Where can I find adult diapers on Guam/ }).click()
 
-  await expect(page.getByRole('heading', { name: /Start with the right product details/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Ask about your size/ })).toBeVisible()
   await expect(page.getByText('What you can do now')).toBeVisible()
   await expect(page.getByText('Start here on Guam')).toBeVisible()
   await expect(page.getByText('Reference links')).toBeVisible()
@@ -46,7 +46,7 @@ test('builds a focused caregiver plan without collecting personal information', 
   await expect(page.getByRole('heading', { name: 'Your starting plan' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Who to contact' })).toBeVisible()
   await page.getByRole('button', { name: /Prepare for a support call/ }).click()
-  await expect(page.getByText(/Your plan is ready/)).toBeVisible()
+  await expect(page.getByText(/What you could say/)).toBeVisible()
 })
 
 test('keeps urgent human routes available from every page', async ({ page }) => {
@@ -55,7 +55,8 @@ test('keeps urgent human routes available from every page', async ({ page }) => 
 
   await expect(page.getByRole('heading', { name: 'What kind of help is needed?' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Call 911' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Call or text 988' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Call 988' })).toHaveAttribute('href', 'tel:988')
+  await expect(page.getByRole('link', { name: 'Text 988' })).toHaveAttribute('href', 'sms:988')
   await expect(page.getByRole('link', { name: /Call APS/ })).toBeVisible()
 })
 
@@ -138,8 +139,8 @@ test('search requires choosing a topic and preserves the original question', asy
   await expect(page.getByLabel('What do you need help with today?')).toHaveValue('My dad gets agitated in the evening')
 })
 
-test('urgent searches do not return unrelated articles', async ({ page }) => {
-  for (const question of ['My dad with dementia cannot breathe', 'My father is in cardiac arrest', 'My dad with dementia is unable to breathe']) {
+for (const question of ['My dad with dementia cannot breathe', 'My father is in cardiac arrest', 'My dad with dementia is unable to breathe', 'Dad has dementia and stopped breathing', 'He isn’t breathing']) {
+  test(`urgent search shows only human contacts: ${question}`, async ({ page }) => {
     await page.goto('/')
     await page.getByLabel('What do you need help with today?').fill(question)
     await page.getByRole('button', { name: 'Search topics' }).click()
@@ -148,8 +149,11 @@ test('urgent searches do not return unrelated articles', async ({ page }) => {
     await page.getByRole('button', { name: /This could need urgent help/ }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     await expect(page.getByRole('link', { name: 'Call 911', exact: true })).toBeVisible()
-  }
-})
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /This could need urgent help/ })).toBeFocused()
+  })
+}
 
 test('new diagnosis journey opens results at the top and can recover', async ({ page }) => {
   await page.goto('/')
@@ -160,7 +164,7 @@ test('new diagnosis journey opens results at the top and can recover', async ({ 
   await page.getByRole('button', { name: 'Continue', exact: true }).click()
   await page.getByRole('button', { name: /Planning ahead/ }).click()
   await page.getByRole('button', { name: /Create my plan/ }).click()
-  await expect(page.getByRole('heading', { name: 'Find your first next steps.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your first steps after diagnosis.' })).toBeVisible()
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5)
   await expect(page.getByText(/Ask the diagnosing clinician/)).toBeVisible()
   await page.getByRole('button', { name: 'Start over', exact: true }).click()
@@ -176,8 +180,69 @@ test('immediate danger replaces a nonurgent plan with safety contacts', async ({
   await page.getByRole('button', { name: 'Transportation', exact: true }).click()
   await page.getByRole('button', { name: 'Continue', exact: true }).click()
   await page.getByRole('button', { name: /Immediate danger/ }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.getByRole('button', { name: 'Close urgent help' }).click()
   await page.getByRole('button', { name: /Create my plan/ }).click()
   await expect(page.getByRole('heading', { name: 'Get human help first.' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Call 911', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'GRTA ADA Paratransit' })).toHaveCount(0)
+})
+
+test('finds a supplier by ordinary wording without claiming stock', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('What do you need help with today?').fill('Where do I get diapers?')
+  await page.getByRole('button', { name: 'Search topics' }).click()
+  await page.getByRole('button', { name: /Where can I find adult diapers/ }).click()
+  const call = page.locator('.supply-call')
+  await expect(call.getByText(/availability is unconfirmed/)).toBeVisible()
+  await expect(call.getByRole('link', { name: /Medquest/ })).toHaveAttribute('href', 'tel:+16716466875')
+  await expect(call.getByRole('link', { name: /Perezville/ })).toHaveAttribute('href', 'tel:+16716499400')
+  await page.getByRole('button', { name: 'Resources', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Search resources' }).fill('diapers')
+  await expect(page.locator('.resource-card')).toHaveCount(2)
+  await page.getByRole('textbox', { name: 'Search resources' }).fill('unlisted')
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(page.locator('.resource-card')).toHaveCount(13)
+})
+
+test('a family can rehearse the first call, edit the plan and print locally', async ({ page }) => {
+  await page.goto('/')
+  for (const name of [/We just got a dementia diagnosis/, /Build a simple caregiver plan/, /Someone with dementia/, /^Continue$/, /After a dementia diagnosis/, /^Continue$/, /Planning ahead/, /Create my plan/]) {
+    await page.getByRole('button', { name }).click()
+  }
+  await expect(page.getByText('Before your next visit', { exact: true })).toBeVisible()
+  const script = page.getByRole('button', { name: /Prepare for a support call/ })
+  await script.click()
+  await expect(page.getByText(/Could you walk me through/)).toBeVisible()
+  await expect(page.locator('#call-script a')).toHaveAttribute('href', 'tel:+18002723900')
+  await page.getByRole('checkbox').first().check()
+  await script.click()
+  await expect(page.getByRole('checkbox').first()).toBeChecked()
+  await page.evaluate(() => { window.print = () => { document.title = 'Print requested' } })
+  await page.getByRole('button', { name: 'Print this plan' }).click()
+  await expect(page).toHaveTitle('Print requested')
+  await page.getByRole('button', { name: 'Edit answers' }).click()
+  await expect(page.getByRole('button', { name: /Planning ahead/ })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Back', exact: true }).click()
+  await expect(page.getByRole('button', { name: /After a dementia diagnosis/ })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('connects a caregiver with peer support and keeps feedback local', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /Can I talk to other caregivers/ }).click()
+  await expect(page.getByRole('link', { name: /Call UOG Isa/ })).toHaveAttribute('href', 'tel:+16717352883')
+  await page.getByRole('button', { name: 'Yes' }).click()
+  await expect(page.getByText(/not saved or sent/)).toBeVisible()
+  await page.getByRole('button', { name: 'Ask', exact: true }).click()
+  await expect(page.getByRole('button', { name: /Build a simple caregiver plan/ })).toBeVisible()
+})
+
+test('a broad dementia search offers choices and a path into the plan', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('What do you need help with today?').fill('dementia')
+  await page.getByRole('button', { name: 'Search topics' }).click()
+  await expect(page.getByRole('heading', { name: 'Choose a topic to read.' })).toBeVisible()
+  await page.getByRole('button', { name: /We just got a dementia diagnosis/ }).click()
+  await page.getByRole('button', { name: /Build a simple caregiver plan/ }).click()
+  await expect(page.getByText('Who are you supporting?', { exact: true })).toBeVisible()
 })

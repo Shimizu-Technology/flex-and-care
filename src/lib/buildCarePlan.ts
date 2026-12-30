@@ -8,23 +8,23 @@ const recipientLabels: Record<CareRecipient, string> = {
 }
 
 const urgencyOpeners: Record<CareUrgency, string> = {
-  planning: 'You are planning ahead, which gives you time to compare options and gather the right documents.',
-  'this-week': 'You need movement this week, so the plan starts with one primary call and a backup route.',
-  today: 'You need help today. Start with a direct human contact and explain the most urgent barrier first.',
+  planning: 'Take it one step at a time.',
+  'this-week': 'Ask what’s available this week and what to do while you wait.',
+  today: 'Explain what you need today and ask who can help if the program is full.',
   immediate: 'Safety comes first. Use an urgent service now rather than waiting for a program intake.',
 }
 
 const plans: Record<CareNeed, Omit<CarePlan, 'summary' | 'urgent'>> = {
   'new-diagnosis': {
     eyebrow: 'After a dementia diagnosis',
-    title: 'Find your first next steps.',
+    title: 'Your first steps after diagnosis.',
     steps: [
-      'Ask the diagnosing clinician for a written explanation, follow-up plan, and a contact for questions.',
+      'Ask the diagnosing clinician for a written summary and a follow-up date. Ask your loved one who they want involved.',
       'Write down the daily tasks and questions your family needs help with. Bring this list to the next appointment.',
       'Contact caregiver support to ask about information, training, and local services. Confirm which services fit your situation.',
     ],
     prepare: ['Questions for the clinician', 'The follow-up appointment or contact', 'Daily support needs', 'Who can help in the family'],
-    resourceIds: ['hsp-caregiver', 'dphss-aging'],
+    resourceIds: ['hsp-caregiver', 'alz', 'isa', 'dphss-aging'],
   },
   respite: {
     eyebrow: 'A break and backup care',
@@ -99,7 +99,7 @@ export function buildCarePlan(answers: PlanAnswers): CarePlan {
   const base = plans[urgent ? 'safety' : answers.need]
   return {
     ...base,
-    summary: `${urgencyOpeners[answers.urgency]} These sample starting steps are for a caregiver supporting ${recipientLabels[answers.recipient]}.`,
+    summary: urgent ? 'If someone is in immediate danger, call 911 now. You do not need to finish this plan.' : `${urgencyOpeners[answers.urgency]} Here’s a starting point for helping ${recipientLabels[answers.recipient]}.`,
     urgent,
   }
 }

@@ -5,7 +5,7 @@ import { BrandMark } from './BrandMark'
 interface HeaderProps {
   view: View
   onNavigate: (view: View) => void
-  onUrgentHelp: () => void
+  onUrgentHelp: React.MouseEventHandler<HTMLButtonElement>
   teamMode?: boolean
   onOpenCaregiver: () => void
 }
@@ -23,7 +23,7 @@ export function Header({ view, onNavigate, onUrgentHelp, teamMode = false, onOpe
         <BrandMark />
         <span className="brand__type">
           <strong>Flex and Care</strong>
-          <span>Guam</span>
+          <span>Guam · Visual concept</span>
         </span>
       </button>
 

@@ -2,14 +2,16 @@ import { ArrowLeft, BadgeCheck, CircleAlert, ExternalLink, ThumbsDown, ThumbsUp 
 import { useState } from 'react'
 import { getResources } from '../data/careGuidance'
 import type { Guidance } from '../types'
+import { CallLink } from './FirstCall'
 import { ResourceCard } from './ResourceCard'
 
 interface AnswerViewProps {
   answer: Guidance
   onBack: () => void
+  onBuildPlan: () => void
 }
 
-export function AnswerView({ answer, onBack }: AnswerViewProps) {
+export function AnswerView({ answer, onBack, onBuildPlan }: AnswerViewProps) {
   const [feedback, setFeedback] = useState<'yes' | 'no' | null>(null)
   const linkedResources = getResources(answer.resourceIds)
 
@@ -30,6 +32,21 @@ export function AnswerView({ answer, onBack }: AnswerViewProps) {
           <p className="answer-card__question">“{answer.question}”</p>
           <h1>{answer.title}</h1>
           <p className="answer-card__summary">{answer.summary}</p>
+
+          {answer.id === 'diagnosis' && (
+            <button type="button" className="primary-button article-plan" onClick={onBuildPlan}>Build a simple caregiver plan</button>
+          )}
+
+          {answer.id === 'supplies' && (
+            <section className="supply-call">
+              <h2>Call before you go</h2>
+              <p>“Do you carry adult briefs in this size? Could you check the shelf and tell me the price? If you’re out, who else could I try?”</p>
+              {linkedResources.filter(resource => resource.category === 'Supplies').map(resource =>
+                <div key={resource.id}>{resource.name}<CallLink resource={resource}/></div>
+              )}
+              <small>These are places to ask. Product availability is unconfirmed.</small>
+            </section>
+          )}
 
           <section className="pathway" aria-labelledby="next-steps-heading">
             <div className="section-kicker">

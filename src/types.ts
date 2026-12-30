@@ -1,8 +1,7 @@
-import type { LucideIcon } from 'lucide-react'
-
 export type View = 'ask' | 'plan' | 'resources' | 'review'
 
 export type ResourceCategory =
+  | 'Supplies'
   | 'Government'
   | 'Caregiver support'
   | 'Assistive technology'
@@ -23,7 +22,6 @@ export interface Resource {
   hours?: string
   url: string
   actionLabel: string
-  verified: boolean
   eligibility?: string
   prepare?: string[]
   services?: string[]
@@ -60,12 +58,6 @@ export interface ReviewRecord {
   status: 'Published' | 'Needs review' | 'Draft'
   lastReviewed: string
   sourceCount: number
-}
-
-export interface ValueCard {
-  title: string
-  copy: string
-  icon: LucideIcon
 }
 
 export type CareRecipient = 'dementia' | 'older-adult' | 'adult-disability' | 'unsure'

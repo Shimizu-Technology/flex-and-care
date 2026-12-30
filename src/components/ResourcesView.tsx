@@ -14,7 +14,7 @@ export function ResourcesView() {
     const normalized = query.trim().toLowerCase()
     return resources.filter((resource) => {
       const matchesFilter = filter === 'All' || resource.topics.includes(filter)
-      const matchesQuery = !normalized || `${resource.name} ${resource.description} ${resource.category}`.toLowerCase().includes(normalized)
+      const matchesQuery = !normalized || `${resource.name} ${resource.shortName} ${resource.description} ${resource.category} ${resource.services?.join(' ') ?? ''}`.toLowerCase().includes(normalized)
       return matchesFilter && matchesQuery
     })
   }, [filter, query])
@@ -25,11 +25,11 @@ export function ResourcesView() {
         <div>
           <span><Waypoints size={16} /> Guam resource directory</span>
           <h1>Find the right door to knock on.</h1>
-          <p>Start with what you need—not an agency name. Open details only when you are ready to take the next step.</p>
+          <p>Search by need or organization. Open a listing to see what to have ready.</p>
         </div>
         <div className="source-promise">
           <ShieldCheck size={22} />
-          <span><strong>Official source links</strong>Open the organization responsible for each service.</span>
+          <span><strong>Sample directory</strong>Confirm details with each provider. Listings do not imply endorsement.</span>
         </div>
       </section>
 
@@ -39,9 +39,12 @@ export function ResourcesView() {
           <span className="sr-only">Search resources</span>
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search programs or support" />
         </label>
-        <div className="filter-row">
+        <div className="filter-row" data-scroll-row="">
           {filters.map((item) => (
-            <button key={item} type="button" className={filter === item ? 'active' : ''} onClick={() => setFilter(item)}>
+            <button key={item} type="button" className={filter === item ? 'active' : ''} aria-pressed={filter === item} onClick={event => {
+              setFilter(item)
+              event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+            }}>
               {item}
             </button>
           ))}
@@ -51,7 +54,7 @@ export function ResourcesView() {
       <div className="directory-count" aria-live="polite"><strong>{visibleResources.length}</strong> local starting points</div>
       <section className="resource-grid">
         {visibleResources.map((resource) => <ResourceCard key={resource.id} resource={resource} />)}
-        {visibleResources.length === 0 && <p className="empty-state">No resources match that search.</p>}
+        {visibleResources.length === 0 && <p className="empty-state">No resources match that search. <button type="button" className="secondary-button" onClick={() => { setQuery(''); setFilter('All') }}>Clear filters</button></p>}
       </section>
       <p className="directory-disclaimer">Program details can change. Confirm availability, eligibility, hours, and contact information directly with the organization.</p>
     </main>
