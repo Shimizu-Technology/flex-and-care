@@ -18,7 +18,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { getResources } from '../data/careGuidance'
+import { diagnosisReference, getResources } from '../data/careGuidance'
 import { buildCarePlan } from '../lib/buildCarePlan'
 import type { CareNeed, CareRecipient, CareUrgency, PlanAnswers } from '../types'
 import { FirstCall } from './FirstCall'
@@ -140,7 +140,7 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
           <aside className="plan-resources" aria-label="Recommended Guam resources">
             <div className="sidebar-heading"><span>Your best starting points</span><h2>Who to contact</h2></div>
             {recommendedResources.map((resource) => <ResourceCard key={resource.id} resource={resource} compact />)}
-            {need === 'new-diagnosis' && !plan.urgent && <a className="text-link" href="https://www.nia.nih.gov/health/alzheimers-treatment/next-steps-after-alzheimers-diagnosis" target="_blank" rel="noreferrer">National Institute on Aging · Next steps after an Alzheimer’s diagnosis</a>}
+            {need === 'new-diagnosis' && !plan.urgent && <a className="text-link" href={diagnosisReference} target="_blank" rel="noreferrer">National Institute on Aging · Next steps after an Alzheimer’s diagnosis</a>}
             <p className="plan-disclaimer">Sample plan awaiting partner review. It does not determine eligibility or replace professional advice. Confirm current details directly with each organization.</p>
           </aside>
         </div>

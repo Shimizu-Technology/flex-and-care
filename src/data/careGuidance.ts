@@ -2,7 +2,7 @@ import type { Guidance, Resource, ReviewRecord } from '../types'
 
 const isa = 'https://www.uog.edu/schools-and-colleges/college-of-liberal-arts-and-social-sciences/isa/tgss'
 const alz = 'https://www.alz.org/hawaii'
-const nia = 'https://www.nia.nih.gov/health/alzheimers-treatment/next-steps-after-alzheimers-diagnosis'
+export const diagnosisReference = 'https://www.nia.nih.gov/health/alzheimers-treatment/next-steps-after-alzheimers-diagnosis'
 const medquest = 'https://medquestmedicalsupply.com/products/'
 const perezville = 'https://medpharmusa.net/perezville/'
 const aging = 'https://dphss.guam.gov/dphss-programs/title-iii-aging-programs-adult-protective-services-family-caregiver-support-program'
@@ -32,7 +32,6 @@ export const resources: Resource[] = [
     category: 'Government',
     topics: ['Breaks & care', 'Daily needs', 'Benefits & planning', 'Transportation'],
     phone: '(671) 735-7421',
-    hours: 'Weekdays, 8:00 AM–5:00 PM',
     url: aging,
     actionLabel: 'Explore aging services',
     eligibility: 'Many services focus on adults age 60 and older; caregiver and program-specific criteria vary.',
@@ -178,7 +177,7 @@ export const guidance: Guidance[] = [
     ],
     resourceIds: ['hsp-caregiver', 'isa', 'alz'],
     sources: [
-      { label: 'Next steps after an Alzheimer’s diagnosis', organization: 'National Institute on Aging', url: nia },
+      { label: 'Next steps after an Alzheimer’s diagnosis', organization: 'National Institute on Aging', url: diagnosisReference },
       { label: 'Family support', organization: 'University of Guam', url: isa },
     ],
     reviewedBy: 'Partner approval pending', reviewDate: 'December 2026',

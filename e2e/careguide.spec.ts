@@ -236,3 +236,13 @@ test('connects a caregiver with peer support and keeps feedback local', async ({
   await page.getByRole('button', { name: 'Ask', exact: true }).click()
   await expect(page.getByRole('button', { name: /Build a simple caregiver plan/ })).toBeVisible()
 })
+
+test('a broad dementia search offers choices and a path into the plan', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('What do you need help with today?').fill('dementia')
+  await page.getByRole('button', { name: 'Search topics' }).click()
+  await expect(page.getByRole('heading', { name: 'Choose a topic to read.' })).toBeVisible()
+  await page.getByRole('button', { name: /We just got a dementia diagnosis/ }).click()
+  await page.getByRole('button', { name: /Build a simple caregiver plan/ }).click()
+  await expect(page.getByText('Who are you supporting?', { exact: true })).toBeVisible()
+})

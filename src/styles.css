@@ -126,7 +126,7 @@ main[tabindex='-1']:focus { outline: none; box-shadow: none; }
 .brand-mark__leaf { stroke: var(--paper); stroke-width: 3.7; }
 .brand__type { display: flex; flex-direction: column; line-height: 1; }
 .brand__type strong { font-family: 'Iowan Old Style', Baskerville, Georgia, serif; font-size: 24px; font-weight: 400; letter-spacing: -.02em; }
-.brand__type span { margin-top: 2px; color: var(--coral); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .22em; }
+.brand__type span { margin-top: 2px; color: var(--coral); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 
 .header-actions { display: flex; align-items: center; gap: 13px; }
 .team-header-actions { display: flex; align-items: center; gap: 14px; }
@@ -674,7 +674,6 @@ main[tabindex='-1']:focus { outline: none; box-shadow: none; }
 .draft-review { padding: 14px 20px; background: var(--sage-pale); line-height: 1.5; }
 .draft-review h3 { margin: 0; }
 .draft-review a { display: flex; align-items: center; min-height: 44px; }
-.brand__type span { font-size: 10px; letter-spacing: .09em; }
 .back-button, .nav-button, .urgent-help-button, .filter-row button, .plan-actions button, .text-link, .team-header-actions button, .urgent-modal__header button, .feedback-block button, .resource-details summary { min-height: 44px; font-size: 14px; }
 .plan-steps li p, .plan-option-grid strong, .resource-card > p, .pathway li p { font-size: 16px; }
 .plan-option-grid small, .plan-progress small, .plan-disclaimer, .resource-card__services li, .site-footer p, .review-list button small, .resource-card__details span { font-size: 13px; }
@@ -724,7 +723,6 @@ body:has(.modal-backdrop) { overflow: hidden; }
   .directory-search input { font-size: 16px; }
   .site-header { gap: 6px; padding: 10px 12px 0; }
   .brand { padding: 0; gap: 6px; }
-  .brand__type span { font-size: 9px; }
   .urgent-help-button { font-size: 13px; }
   .source-promise { padding: 12px; }
   .filter-row { scroll-snap-type: x proximity; scrollbar-width: none; }
@@ -765,6 +763,6 @@ body:has(.modal-backdrop) { overflow: hidden; }
   .plan-builder-actions .secondary-button { min-width: 80px; }
   .plan-builder-actions .primary-button { padding-inline: 10px; }
   .brand__type strong { font-size: 18px; }
-  .brand__type span { font-size: 8px; }
+  .brand__type span { letter-spacing: 0; }
   .brand-mark { width: 30px; height: 30px; }
 }

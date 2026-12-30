@@ -9,7 +9,7 @@ const dangerPhrases = [
   /\b(cannot|cant|can t|can not|unable to|struggling to|hard to) breathe\b/,
   /\b(isnt|isn t|arent|not|no longer|stopped|stop|stops|difficulty|trouble|problems?) breathing\b/,
   /\b(choking|gasping|cardiac arrest|heart attack|chest pain|stroke|unconscious|unresponsive|passed out|wont wake up|not responding|severe bleeding|bleeding heavily|overdose|seizure)\b/,
-  /\b(emergency|immediate danger|in danger|missing|wandered off|cant find (him|her|them|mom|dad)|suicide|suicidal|(kill|hurt|harm) (myself|himself|herself|themselves)|want to die)\b/,
+  /\b(emergency|immediate danger|in danger|missing(?! work\b)|wandered off|cant find (him|her|them|mom|dad)|suicide|suicidal|(kill|hurt|harm) (myself|himself|herself|themselves)|want to die)\b/,
 ]
 
 export function hasExplicitDanger(question: string) {
@@ -20,6 +20,11 @@ export function hasExplicitDanger(question: string) {
 export function searchGuidance(question: string) {
   const normalized = normalizeQuestion(question)
   if (!normalized || hasExplicitDanger(normalized)) return []
+  // Broad topics can open the library, but never infer a topic from a condition
+  // mentioned in a longer, unsupported question (such as a medication dose).
+  if (/^(dementia|alzheimers?)( care| caregiving| disease)?$/.test(normalized)) {
+    return guidance.filter(item => ['diagnosis', 'late-day-agitation', 'peer-support'].includes(item.id))
+  }
   const padded = ` ${normalized} `
   return guidance
     .map((item) => ({
