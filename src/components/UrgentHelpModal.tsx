@@ -17,7 +17,7 @@ const urgentRoutes = [
   {
     title: 'Mental-health or emotional crisis',
     description: 'You or someone you care about needs immediate emotional or crisis support.',
-    action: 'Call or text 988',
+    action: 'Call 988',
     href: 'tel:988',
     icon: PhoneCall,
   },
@@ -74,7 +74,7 @@ export function UrgentHelpModal({ open, onClose }: UrgentHelpModalProps) {
             <X size={20} />
           </button>
         </div>
-        <p className="urgent-modal__intro">Choose the closest situation. These routes are always available without answering more questions.</p>
+        <p className="urgent-modal__intro">Choose the closest situation. For immediate danger, call 911. Other services may have limited hours.</p>
         <div className="urgent-route-list">
           {urgentRoutes.map((route) => {
             const Icon = route.icon
@@ -85,7 +85,10 @@ export function UrgentHelpModal({ open, onClose }: UrgentHelpModalProps) {
                   <h3>{route.title}</h3>
                   <p>{route.description}</p>
                 </div>
-                <a href={route.href}>{route.action}</a>
+                <div className="route-actions">
+                  <a href={route.href}>{route.action}</a>
+                  {route.href === 'tel:988' && <a href="sms:988">Text 988</a>}
+                </div>
               </article>
             )
           })}

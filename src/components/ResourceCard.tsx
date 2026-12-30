@@ -1,4 +1,5 @@
-import { ArrowUpRight, BadgeCheck, ChevronDown, Clock3, FileCheck2, Phone } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Clock3, FileCheck2, Phone } from 'lucide-react'
+import { CallLink } from './FirstCall'
 import type { Resource } from '../types'
 
 interface ResourceCardProps {
@@ -11,11 +12,6 @@ export function ResourceCard({ resource, compact = false }: ResourceCardProps) {
     <article className={`resource-card ${compact ? 'resource-card--compact' : ''}`}>
       <div className="resource-card__topline">
         <span className="resource-card__category">{resource.category}</span>
-        {resource.verified && (
-          <span className="verified-label">
-            <BadgeCheck size={14} /> Reference link
-          </span>
-        )}
       </div>
       <h3>{resource.name}</h3>
       <p>{resource.description}</p>
@@ -26,11 +22,9 @@ export function ResourceCard({ resource, compact = false }: ResourceCardProps) {
       )}
       {(resource.phone || resource.hours) && (
         <div className="resource-card__details">
-          {resource.phone && (
-            <span>
-              <Phone size={15} /> {resource.phone}
-            </span>
-          )}
+          {resource.phone && (resource.url.startsWith('tel:')
+            ? <span><Phone size={15} /> {resource.phone}</span>
+            : <CallLink resource={resource} />)}
           {resource.hours && (
             <span>
               <Clock3 size={15} /> {resource.hours}

@@ -1,5 +1,11 @@
-import { Accessibility, HeartHandshake, Landmark, PhoneCall } from 'lucide-react'
-import type { Guidance, Resource, ReviewRecord, ValueCard } from '../types'
+import type { Guidance, Resource, ReviewRecord } from '../types'
+
+const isa = 'https://www.uog.edu/schools-and-colleges/college-of-liberal-arts-and-social-sciences/isa/tgss'
+const alz = 'https://www.alz.org/hawaii'
+const nia = 'https://www.nia.nih.gov/health/alzheimers-treatment/next-steps-after-alzheimers-diagnosis'
+const medquest = 'https://medquestmedicalsupply.com/products/'
+const perezville = 'https://medpharmusa.net/perezville/'
+const aging = 'https://dphss.guam.gov/dphss-programs/title-iii-aging-programs-adult-protective-services-family-caregiver-support-program'
 
 export const resources: Resource[] = [
   {
@@ -13,7 +19,6 @@ export const resources: Resource[] = [
     hours: 'Weekdays, 8:00 AM–5:00 PM',
     url: 'https://www.hspguam.com/national-family-caregiver-support-program',
     actionLabel: 'View caregiver program',
-    verified: true,
     eligibility: 'Eligibility criteria apply based on the caregiver and care recipient’s age and situation.',
     services: ['Respite support', 'Training and counseling', 'Limited supplemental supplies'],
     prepare: ['Who you care for and their age', 'The support you provide', 'The kind of relief or supplies you need'],
@@ -26,15 +31,42 @@ export const resources: Resource[] = [
     description: 'A central route to case management, adult day care, in-home help, meals, transportation, caregiver support, Medicare counseling, and protective services.',
     category: 'Government',
     topics: ['Breaks & care', 'Daily needs', 'Benefits & planning', 'Transportation'],
-    phone: '(671) 735-7415 / 7421',
+    phone: '(671) 735-7421',
     hours: 'Weekdays, 8:00 AM–5:00 PM',
-    url: 'https://www.dphss.guam.gov/dphss-programs/title-iii-aging-programs-adult-protective-services-family-caregiver-support-program',
+    url: aging,
     actionLabel: 'Explore aging services',
-    verified: true,
     eligibility: 'Many services focus on adults age 60 and older; caregiver and program-specific criteria vary.',
     services: ['Case management', 'Adult day and in-home care', 'Meals and transportation', 'Medicare assistance'],
     prepare: ['Care recipient’s age and living situation', 'Daily support needs', 'Insurance or benefit information', 'Preferred contact information'],
     availabilityNote: 'Services may use intake, prioritization, or waitlists. Confirm current availability with DPHSS.',
+  },
+  {
+    id: 'isa', name: 'University of Guam · Isa Psychological Services Center', shortName: 'UOG Isa',
+    category: 'Caregiver support', topics: ['Breaks & care', 'Daily needs'],
+    description: 'Ask about online support groups for families caring for someone with dementia. Confirm the next meeting and how to join.',
+    phone: '(671) 735-2883', url: isa, actionLabel: 'See UOG support groups',
+    prepare: ['Which days work for you', 'Whether you want a family group or a group for the person with dementia'],
+  },
+  {
+    id: 'alz', name: 'Alzheimer’s Association · 24/7 Helpline', shortName: 'Alzheimer’s Association',
+    category: 'Caregiver support', topics: ['Breaks & care', 'Daily needs'],
+    description: 'Talk with someone about dementia and support for your family. The Hawaii chapter also serves Guam.',
+    phone: '800-272-3900', url: alz, actionLabel: 'See the chapter serving Guam',
+    prepare: ['A question about dementia or caregiving', 'The type of local support you need'],
+  },
+  {
+    id: 'medquest', name: 'Medquest Medical Supply · Upper Tumon', shortName: 'Medquest Medical Supply',
+    category: 'Supplies', topics: ['Daily needs', 'Equipment'],
+    description: 'Medical supply store. Call to ask if they carry the item you need. Products and stock are unconfirmed.',
+    phone: '(671) 646-6875', url: medquest, actionLabel: 'See supplier details',
+    services: ['Ask about adult briefs or diapers', 'Check the size and price before traveling'],
+  },
+  {
+    id: 'perezville', name: 'Perezville Pharmacy · Tamuning', shortName: 'Perezville Pharmacy',
+    category: 'Supplies', topics: ['Daily needs'],
+    description: 'Pharmacy to call about supplies. Ask whether they carry the product or can suggest another location. Stock is unconfirmed.',
+    phone: '(671) 649-9400', url: perezville, actionLabel: 'See pharmacy details',
+    services: ['Ask about adult briefs or diapers', 'Confirm quantity and pickup time'],
   },
   {
     id: 'disid',
@@ -46,7 +78,6 @@ export const resources: Resource[] = [
     phone: '(671) 475-4624',
     url: 'https://disid.guam.gov/',
     actionLabel: 'Visit DISID',
-    verified: true,
     eligibility: 'Program requirements vary by disability service and benefit.',
     services: ['Disability-service navigation', 'Vocational rehabilitation', 'Guam ABLE information'],
     prepare: ['The person’s age', 'Disability documentation, if available', 'The service or barrier you need help with'],
@@ -58,11 +89,10 @@ export const resources: Resource[] = [
     description: 'Information and support for assistive technology that can help people live more independently.',
     category: 'Assistive technology',
     topics: ['Equipment'],
-    phone: '(671) 735-2493',
-    url: 'https://www.gsatcedders.org/',
+    phone: '(671) 735-2490',
+    url: 'https://www.gsatcedders.org/programs-services/device-loan/',
     actionLabel: 'Explore assistive technology',
-    verified: true,
-    eligibility: 'The free 30-day lending library serves Guam residents of all ages and disabilities.',
+    eligibility: 'Ask which devices you can borrow, for how long and what identification to bring.',
     services: ['Device demonstrations', 'Short-term device loans', 'Equipment reuse and financing information'],
     prepare: ['The task the device should help with', 'Size or accessibility requirements', 'Where the device will be used'],
     availabilityNote: 'Catalog availability changes. Contact GSAT before traveling to pick up a device.',
@@ -77,7 +107,6 @@ export const resources: Resource[] = [
     phone: '(671) 475-4686',
     url: 'https://grta.guam.gov/services/paratransit-riders-guide/application-and-eligibility',
     actionLabel: 'Review paratransit eligibility',
-    verified: true,
     eligibility: 'Eligibility is based on functional ability to use fixed-route transit, not diagnosis alone.',
     services: ['Conditional eligibility', 'Unconditional eligibility', 'Accessible trip scheduling'],
     prepare: ['Trip barriers related to the disability', 'Mobility or communication needs', 'Supporting documentation requested by the application'],
@@ -93,7 +122,6 @@ export const resources: Resource[] = [
     phone: '(671) 969-3131',
     url: 'https://guamejc.org/',
     actionLabel: 'View legal assistance',
-    verified: true,
     eligibility: 'Core legal-assistance services are available to Guam residents age 60 and older, subject to program requirements.',
     services: ['Powers of attorney', 'Living wills and wills', 'Guardianship guidance and referrals'],
     prepare: ['The legal decision you need help with', 'Existing directives or court documents', 'Questions about alternatives to guardianship'],
@@ -109,7 +137,6 @@ export const resources: Resource[] = [
     hours: '24 hours a day, 7 days a week',
     url: 'tel:+16716328853',
     actionLabel: 'Call APS',
-    verified: true,
     prepare: ['What happened and when', 'Immediate safety concerns', 'The person’s location, if known'],
   },
   {
@@ -123,7 +150,6 @@ export const resources: Resource[] = [
     hours: '24 hours a day, 7 days a week',
     url: 'tel:988',
     actionLabel: 'Call 988',
-    verified: true,
   },
   {
     id: 'emergency',
@@ -135,40 +161,59 @@ export const resources: Resource[] = [
     phone: '911',
     url: 'tel:911',
     actionLabel: 'Call 911',
-    verified: true,
   },
 ]
 
 export const guidance: Guidance[] = [
   {
+    id: 'diagnosis', question: 'We just got a dementia diagnosis. Where do we start?',
+    promptLabel: 'First steps', eyebrow: 'After a diagnosis',
+    keywords: ['diagnosed', 'diagnosis', 'where do i start', 'where do we start', 'first steps', 'where to begin', 'new to caregiving'],
+    title: 'Start with one conversation.',
+    summary: 'You don’t need to figure everything out at once. Ask your loved one what matters most to them and who they want involved.',
+    immediateSteps: [
+      'Ask the clinician what the diagnosis means and who to call with questions before the next visit.',
+      'Write down one thing that feels hard at home. Ask a relative or friend for help with that task.',
+      'Ask a caregiver program about training, support groups and help at home.',
+    ],
+    resourceIds: ['hsp-caregiver', 'isa', 'alz'],
+    sources: [
+      { label: 'Next steps after an Alzheimer’s diagnosis', organization: 'National Institute on Aging', url: nia },
+      { label: 'Family support', organization: 'University of Guam', url: isa },
+    ],
+    reviewedBy: 'Partner approval pending', reviewDate: 'December 2026',
+  },
+  {
     id: 'supplies',
     question: 'Where can I find adult diapers on Guam?',
     promptLabel: 'Find caregiving supplies',
-    keywords: ['adult diaper', 'adult diapers', 'incontinence', 'briefs', 'caregiving supplies', 'supplies'],
+    keywords: ['adult diaper', 'adult diapers', 'diaper', 'diapers', 'incontinence', 'briefs', 'caregiving supplies', 'supplies'],
     eyebrow: 'Care supplies',
-    title: 'Start with the right product details, then confirm local availability.',
-    summary: 'Adult briefs and other incontinence supplies may be carried by pharmacies and medical-supply providers, but inventory changes. A short call ahead can save a difficult trip.',
+    title: 'Ask about your size before you drive.',
+    summary: 'Try a pharmacy or medical supply store. Have the size, style and quantity handy.',
     immediateSteps: [
       'Write down the needed size, style, absorbency, and approximate daily quantity.',
       'Call nearby pharmacies or medical-supply providers and ask them to confirm current stock before traveling.',
       'If ongoing cost is a concern, ask a caregiver-support or disability-services program whether the person may qualify for assistance.',
     ],
-    resourceIds: ['hsp-caregiver', 'disid'],
+    resourceIds: ['medquest', 'perezville', 'hsp-caregiver'],
     sources: [
+      { label: 'Store contact only', organization: 'Medquest Medical Supply', url: medquest },
+      { label: 'Pharmacy contact only', organization: 'Perezville Pharmacy', url: perezville },
       { label: 'Caregiver program overview', organization: 'Health Services of the Pacific', url: 'https://www.hspguam.com/national-family-caregiver-support-program' },
       { label: 'Disability services entry point', organization: 'Government of Guam DISID', url: 'https://disid.guam.gov/' },
     ],
     reviewedBy: 'Partner approval pending',
-    reviewDate: 'August 2026',
-    note: 'A production version could add a partner-maintained list of suppliers without promising live inventory.',
+    reviewDate: 'December 2026',
+    note: 'These are places to ask. We have not confirmed that either location sells adult briefs or has them in stock.',
   },
   {
     id: 'late-day-agitation',
     question: 'Why does my loved one get agitated late in the afternoon?',
     promptLabel: 'Understand late-day agitation',
-    keywords: ['agitated', 'agitation', 'late afternoon', 'afternoon', 'sundown', 'sundowning', 'evening', 'dementia'],
+    keywords: ['agitated', 'agitation', 'late afternoon', 'afternoon', 'sundown', 'sundowning', 'evening', 'restless'],
     eyebrow: 'Dementia caregiving',
-    title: 'Late-day agitation can have several causes. Look for a pattern and rule out urgent changes.',
+    title: 'Late-day agitation can have several causes.',
     summary: 'Some people living with dementia become more confused or restless later in the day. Tiredness, low light, hunger, pain, medication changes, or too much stimulation may contribute—but a sudden change deserves medical attention.',
     immediateSteps: [
       'Check simple needs first: pain, thirst, hunger, toileting, temperature, and whether glasses or hearing aids are in place.',
@@ -176,42 +221,43 @@ export const guidance: Guidance[] = [
       'Keep a short log of timing, food, sleep, medicines, and what helped; share it with the person’s clinician.',
       'Contact a clinician promptly if the behavior is new, suddenly worse, or accompanied by fever, injury, unusual sleepiness, or other concerning symptoms.',
     ],
-    resourceIds: ['hsp-caregiver', 'emergency'],
+    resourceIds: ['alz', 'hsp-caregiver', 'emergency'],
     sources: [
-      { label: 'Dementia caregiving resources', organization: 'National Institute on Aging', url: 'https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning' },
+      { label: 'Dementia caregiving resources', organization: 'National Institute on Aging', url: 'https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/tips-coping-sundowning' },
       { label: 'Local caregiver support', organization: 'Health Services of the Pacific', url: 'https://www.hspguam.com/national-family-caregiver-support-program' },
     ],
     reviewedBy: 'Partner approval pending',
-    reviewDate: 'August 2026',
+    reviewDate: 'December 2026',
     note: 'This is general education, not a diagnosis. Clinical partners should review the final wording before launch.',
   },
   {
     id: 'government-assistance',
     question: 'What caregiver assistance is available through the government?',
     promptLabel: 'Explore government support',
-    keywords: ['government', 'assistance', 'benefits', 'disid', 'program', 'financial help', 'support available'],
+    keywords: ['government', 'benefits', 'disid', 'financial help', 'support available'],
     eyebrow: 'Benefits navigation',
-    title: 'Begin with the person’s needs, age, and disability status—then use the right local entry point.',
+    title: 'Find the right program for your family.',
     summary: 'Programs can differ by eligibility and funding. DISID can help with disability-related services, while Guam’s caregiver support program describes information, training, respite, and supplemental support for eligible families.',
     immediateSteps: [
       'Gather the care recipient’s ID, age, diagnosis or disability documentation, insurance information, and a short list of daily support needs.',
       'Contact DISID for disability-service navigation and ask which programs match the person’s situation.',
       'Contact the National Family Caregiver Support Program and ask about current eligibility, respite, training, and supplemental services.',
     ],
-    resourceIds: ['disid', 'hsp-caregiver'],
+    resourceIds: ['dphss-aging', 'disid', 'hsp-caregiver'],
     sources: [
+      { label: 'Aging and caregiver services', organization: 'Guam DPHSS', url: aging },
       { label: 'Official agency website', organization: 'Government of Guam DISID', url: 'https://disid.guam.gov/' },
       { label: 'Program description', organization: 'Health Services of the Pacific', url: 'https://www.hspguam.com/national-family-caregiver-support-program' },
     ],
     reviewedBy: 'Partner approval pending',
-    reviewDate: 'August 2026',
+    reviewDate: 'December 2026',
     note: 'Eligibility and funding can change. A live service must show the partner-confirmed review date on each program record.',
   },
   {
     id: 'respite',
     question: 'How can I find respite care?',
     promptLabel: 'Find time to rest',
-    keywords: ['respite', 'break', 'rest', 'temporary care', 'relief', 'caregiver burnout'],
+    keywords: ['respite', 'break', 'need rest', 'temporary care', 'relief', 'caregiver burnout'],
     eyebrow: 'Caregiver wellbeing',
     title: 'Ask about respite before you reach a crisis point.',
     summary: 'Respite can give a family caregiver a short break while the person they support receives safe care. Availability and eligibility vary, so the best first step is a local caregiver-support intake.',
@@ -221,33 +267,46 @@ export const guidance: Guidance[] = [
       'Ask what documentation is required and whether there is a waitlist, cost share, or service limit.',
       'If you feel overwhelmed or unsafe right now, contact someone you trust and seek immediate help rather than carrying it alone.',
     ],
-    resourceIds: ['hsp-caregiver', 'disid'],
+    resourceIds: ['hsp-caregiver', 'dphss-aging'],
     sources: [
+      { label: 'Aging programs', organization: 'Guam DPHSS', url: aging },
       { label: 'Respite and caregiver support description', organization: 'Health Services of the Pacific', url: 'https://www.hspguam.com/national-family-caregiver-support-program' },
     ],
     reviewedBy: 'Partner approval pending',
-    reviewDate: 'August 2026',
+    reviewDate: 'December 2026',
     note: 'A pilot should verify active providers and intake capacity with partners before listing specific respite openings.',
+  },
+  {
+    id: 'peer-support', question: 'Can I talk to other caregivers on Guam?',
+    promptLabel: 'Talk to someone', eyebrow: 'Caregiver support',
+    keywords: ['support group', 'support groups', 'other caregivers', 'talk to someone', 'lonely', 'alone', 'overwhelmed', 'burned out', 'peer support'],
+    title: 'Talk to someone who understands.',
+    summary: 'You can ask about a group for family caregivers or speak to someone one-on-one. You decide how much to share.',
+    immediateSteps: [
+      'Ask UOG’s Isa center whether a caregiver group is meeting and how to join.',
+      'Before sharing, ask who attends, who leads the group and what stays private.',
+      'For an individual conversation about caregiving, try the Alzheimer’s Association helpline.',
+    ],
+    resourceIds: ['isa', 'alz'],
+    sources: [
+      { label: 'Family caregiver groups', organization: 'University of Guam', url: isa },
+      { label: 'Chapter serving Guam', organization: 'Alzheimer’s Association', url: alz },
+    ],
+    reviewedBy: 'Partner approval pending', reviewDate: 'December 2026',
+    note: 'Ask the group organizer about current dates, registration and privacy. This site has no community posts.',
   },
 ]
 
 export const reviewRecords: ReviewRecord[] = [
-  { id: 'supplies', title: 'Finding adult briefs and supplies', category: 'Care supplies', owner: 'Community resource editor', status: 'Needs review', lastReviewed: 'Aug 14, 2026', sourceCount: 2 },
+  { id: 'supplies', title: 'Finding adult briefs and supplies', category: 'Care supplies', owner: 'Community resource editor', status: 'Needs review', lastReviewed: 'Dec 30, 2026', sourceCount: 4 },
   { id: 'late-day-agitation', title: 'Responding to late-day agitation', category: 'Dementia caregiving', owner: 'Clinical content partner', status: 'Draft', lastReviewed: 'Aug 12, 2026', sourceCount: 2 },
-  { id: 'government-assistance', title: 'Navigating Guam support programs', category: 'Benefits navigation', owner: 'Community resource editor', status: 'Needs review', lastReviewed: 'Aug 16, 2026', sourceCount: 2 },
-  { id: 'respite', title: 'Finding respite care', category: 'Caregiver wellbeing', owner: 'Caregiver services partner', status: 'Needs review', lastReviewed: 'Aug 15, 2026', sourceCount: 1 },
+  { id: 'government-assistance', title: 'Navigating Guam support programs', category: 'Benefits navigation', owner: 'Community resource editor', status: 'Needs review', lastReviewed: 'Dec 30, 2026', sourceCount: 3 },
+  { id: 'respite', title: 'Finding respite care', category: 'Caregiver wellbeing', owner: 'Caregiver services partner', status: 'Needs review', lastReviewed: 'Dec 30, 2026', sourceCount: 2 },
+  { id: 'diagnosis', title: 'First steps after diagnosis', category: 'Dementia caregiving', owner: 'Clinical content partner', status: 'Draft', lastReviewed: 'Dec 30, 2026', sourceCount: 2 },
+  { id: 'peer-support', title: 'Talking to other caregivers', category: 'Caregiver wellbeing', owner: 'Community resource editor', status: 'Needs review', lastReviewed: 'Dec 30, 2026', sourceCount: 2 },
   { id: 'transportation', title: 'Navigating ADA paratransit', category: 'Transportation', owner: 'Mobility services partner', status: 'Needs review', lastReviewed: 'Aug 17, 2026', sourceCount: 1 },
   { id: 'urgent-help', title: 'Routing urgent and safety concerns', category: 'Safety escalation', owner: 'Safety content partner', status: 'Needs review', lastReviewed: 'Aug 17, 2026', sourceCount: 3 },
 ]
-
-export const valueCards: ValueCard[] = [
-  { title: 'Plain-language guidance', copy: 'Answers begin with what a caregiver can do next—not a maze of agency names.', icon: HeartHandshake },
-  { title: 'Local routes to help', copy: 'Guam organizations appear inside the answer, at the moment they are useful.', icon: Landmark },
-  { title: 'Accessible by design', copy: 'Large type, simple choices, and a calm mobile experience support stressful moments.', icon: Accessibility },
-  { title: 'Human help is close by', copy: 'Urgent-help contacts stay available. This prototype cannot assess symptoms or emergencies.', icon: PhoneCall },
-]
-
-export const demoQuestions = guidance.map((item) => item.question)
 
 export function getResources(ids: string[]) {
   return ids.map((id) => resources.find((resource) => resource.id === id)).filter((resource): resource is Resource => Boolean(resource))

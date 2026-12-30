@@ -21,11 +21,12 @@ import { useEffect, useState } from 'react'
 import { getResources } from '../data/careGuidance'
 import { buildCarePlan } from '../lib/buildCarePlan'
 import type { CareNeed, CareRecipient, CareUrgency, PlanAnswers } from '../types'
+import { FirstCall } from './FirstCall'
 import { ResourceCard } from './ResourceCard'
 
 interface PlanBuilderProps {
   onBack: () => void
-  onUrgentHelp: () => void
+  onUrgentHelp: React.MouseEventHandler<HTMLButtonElement>
 }
 
 const recipientOptions = [
@@ -57,7 +58,6 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
   const [recipient, setRecipient] = useState<CareRecipient | null>(null)
   const [need, setNeed] = useState<CareNeed | null>(null)
   const [urgency, setUrgency] = useState<CareUrgency | null>(null)
-  const [handoffPreviewed, setHandoffPreviewed] = useState(false)
 
   const completed = step === 3 && recipient && need && urgency
   const answers: PlanAnswers | null = completed ? { recipient, need, urgency } : null
@@ -76,7 +76,6 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
     setRecipient(null)
     setNeed(null)
     setUrgency(null)
-    setHandoffPreviewed(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -99,10 +98,12 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
               <p>{plan.summary}</p>
             </div>
 
+            {!plan.urgent && need && <FirstCall need={need} contacts={recommendedResources} />}
+
             {plan.urgent && (
               <button className="urgent-plan-banner" type="button" onClick={onUrgentHelp}>
                 <ShieldAlert size={21} />
-                <span><strong>Use a human safety route now</strong>See 911, 988, and Adult Protective Services options</span>
+                <span><strong>Immediate danger? Call 911 now.</strong>Show urgent contacts</span>
                 <ArrowRight size={18} />
               </button>
             )}
@@ -111,31 +112,27 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
               <div className="section-kicker"><span>01</span><h2>Your starting plan</h2></div>
               <ol>
                 {plan.steps.map((item, index) => (
-                  <li key={item}><span>{index + 1}</span><p>{item}</p></li>
+                  <li key={item}>
+                    <span>{index + 1}</span>
+                    <p>
+                      {!plan.urgent && need === 'new-diagnosis' &&
+                        <strong className="milestone">{['Today', 'Before your next visit', 'When you’re ready'][index]}</strong>}
+                      {item}
+                    </p>
+                  </li>
                 ))}
               </ol>
             </section>
 
             <section className="prepare-list">
               <div className="section-kicker"><span>02</span><h2>Helpful to have ready</h2></div>
-              <ul>{plan.prepare.map((item) => <li key={item}><Check size={16} /> {item}</li>)}</ul>
-            </section>
-
-            <section className="warm-handoff">
-              <div>
-                <span>Prefer help from a person?</span>
-                <h2>Bring a clear plan to the conversation.</h2>
-                <p>Print or save this plan and use it during a call with a caregiver-support program. You decide what information to share.</p>
-              </div>
-              {handoffPreviewed ? (
-                <p className="handoff-success" role="status"><Check size={17} /> Your plan is ready. Print or save it, then bring it to your support call.</p>
-              ) : (
-                <button type="button" onClick={() => setHandoffPreviewed(true)}><HeartHandshake size={18} /> Prepare for a support call</button>
-              )}
+              <p>Check off what you have. Print before leaving this plan to keep your list.</p>
+              <ul>{plan.prepare.map((item) => <li key={item}><label><input type="checkbox" />{item}</label></li>)}</ul>
             </section>
 
             <div className="plan-actions">
               <button type="button" onClick={() => window.print()}><Printer size={17} /> Print this plan</button>
+              <button type="button" onClick={() => setStep(2)}><ArrowLeft size={17} /> Edit answers</button>
               <button type="button" onClick={reset}><RotateCcw size={17} /> Start over</button>
             </div>
           </article>
@@ -143,6 +140,7 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
           <aside className="plan-resources" aria-label="Recommended Guam resources">
             <div className="sidebar-heading"><span>Your best starting points</span><h2>Who to contact</h2></div>
             {recommendedResources.map((resource) => <ResourceCard key={resource.id} resource={resource} compact />)}
+            {need === 'new-diagnosis' && !plan.urgent && <a className="text-link" href="https://www.nia.nih.gov/health/alzheimers-treatment/next-steps-after-alzheimers-diagnosis" target="_blank" rel="noreferrer">National Institute on Aging · Next steps after an Alzheimer’s diagnosis</a>}
             <p className="plan-disclaimer">Sample plan awaiting partner review. It does not determine eligibility or replace professional advice. Confirm current details directly with each organization.</p>
           </aside>
         </div>
@@ -164,7 +162,7 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
           {step === 0 && (
             <fieldset className="plan-question">
               <legend>Who are you supporting?</legend>
-              <p>Choose the closest fit. You will not be asked for a diagnosis.</p>
+              <p>Choose the closest fit. No names needed.</p>
               <div className="plan-option-grid plan-option-grid--two">
                 {recipientOptions.map((option) => {
                   const Icon = option.icon
@@ -186,7 +184,10 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
                 {needOptions.map((option) => {
                   const Icon = option.icon
                   return (
-                    <button key={option.value} type="button" className={need === option.value ? 'selected' : ''} onClick={() => setNeed(option.value)} aria-pressed={need === option.value}>
+                    <button key={option.value} type="button" className={need === option.value ? 'selected' : ''} onClick={event => {
+                      setNeed(option.value)
+                      if (option.value === 'safety') onUrgentHelp(event)
+                    }} aria-pressed={need === option.value}>
                       <Icon size={22} /><span><strong>{option.title}</strong></span>{need === option.value && <Check size={17} />}
                     </button>
                   )
@@ -198,10 +199,13 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
           {step === 2 && (
             <fieldset className="plan-question">
               <legend>How soon do you need help?</legend>
-              <p>Immediate danger opens safety contacts. Other choices help describe the timing of your support call.</p>
+              <p>In immediate danger? Call 911 now. You can skip the plan.</p>
               <div className="plan-option-grid">
                 {urgencyOptions.map((option) => (
-                  <button key={option.value} type="button" className={urgency === option.value ? 'selected' : ''} onClick={() => setUrgency(option.value)} aria-pressed={urgency === option.value}>
+                  <button key={option.value} type="button" className={urgency === option.value ? 'selected' : ''} onClick={event => {
+                    setUrgency(option.value)
+                    if (option.value === 'immediate') onUrgentHelp(event)
+                  }} aria-pressed={urgency === option.value}>
                     <span><strong>{option.title}</strong><small>{option.description}</small></span>{urgency === option.value && <Check size={17} />}
                   </button>
                 ))}
@@ -221,7 +225,7 @@ export function PlanBuilder({ onBack, onUrgentHelp }: PlanBuilderProps) {
           <ClipboardList size={28} />
           <span>About two minutes</span>
           <h2>A small plan is easier to act on than a long directory.</h2>
-          <p>This plan uses only three answers. It does not ask for a name, account, diagnosis, or medical record.</p>
+          <p>This plan uses only three answers. Nothing is sent to a provider. Your choices clear when you start over or reload.</p>
           <button type="button" onClick={onUrgentHelp}><ShieldAlert size={17} /> Skip to urgent help</button>
         </aside>
       </div>

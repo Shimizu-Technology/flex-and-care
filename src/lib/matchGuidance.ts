@@ -1,12 +1,25 @@
 import { guidance } from '../data/careGuidance'
 
 export function normalizeQuestion(question: string) {
-  return question.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim()
+  return question.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+// These explicit phrases can only redirect to human help. They cannot establish safety.
+const dangerPhrases = [
+  /\b(cannot|cant|can t|can not|unable to|struggling to|hard to) breathe\b/,
+  /\b(isnt|isn t|arent|not|no longer|stopped|stop|stops|difficulty|trouble|problems?) breathing\b/,
+  /\b(choking|gasping|cardiac arrest|heart attack|chest pain|stroke|unconscious|unresponsive|passed out|wont wake up|not responding|severe bleeding|bleeding heavily|overdose|seizure)\b/,
+  /\b(emergency|immediate danger|in danger|missing|wandered off|cant find (him|her|them|mom|dad)|suicide|suicidal|(kill|hurt|harm) (myself|himself|herself|themselves)|want to die)\b/,
+]
+
+export function hasExplicitDanger(question: string) {
+  const normalized = normalizeQuestion(question)
+  return dangerPhrases.some(pattern => pattern.test(normalized))
 }
 
 export function searchGuidance(question: string) {
   const normalized = normalizeQuestion(question)
-  if (!normalized) return []
+  if (!normalized || hasExplicitDanger(normalized)) return []
   const padded = ` ${normalized} `
   return guidance
     .map((item) => ({
@@ -14,9 +27,4 @@ export function searchGuidance(question: string) {
       score: item.keywords.reduce((total, keyword) => total + (padded.includes(` ${normalizeQuestion(keyword)} `) ? keyword.split(' ').length : 0), 0),
     }))
     .filter(({ score }) => score > 0).sort((a, b) => b.score - a.score).map(({ item }) => item)
-}
-
-// A few explicit danger phrases; absence of a match never means safe.
-export function hasExplicitDanger(question: string) {
-  return /\b(cannot breathe|can t breathe|unable to breathe|not breathing|difficulty breathing|trouble breathing|struggling to breathe|cardiac arrest|unconscious|unresponsive|immediate danger|severe bleeding|is missing|has gone missing|kill myself|kill himself|kill herself|suicide)\b/.test(normalizeQuestion(question))
 }

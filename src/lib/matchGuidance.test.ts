@@ -18,3 +18,14 @@ describe('caregiver article search', () => {
     expect(searchGuidance('Can you complete my tax return?')).toEqual([])
   })
 })
+
+it.each(['Dad has dementia and stopped breathing', 'He isn’t breathing', 'Mom cant breathe', 'She is choking on food', 'He has chest pain and needs respite', 'Dad with dementia wandered off', 'My dad is not responding'])('suppresses topic matches for %s', phrase => {
+  expect(hasExplicitDanger(phrase)).toBe(true)
+  expect(searchGuidance(phrase)).toEqual([])
+})
+it.each(['dementia', 'dementia medication dose', 'diabetes care', 'arthritis'])('avoids guessing about %s', q => {
+  expect(searchGuidance(q)).toEqual([])
+})
+it.each([['Where do I get diapers?', 'supplies'], ['Payless ran out of diapers', 'supplies'], ['I need a break', 'respite'], ['support group', 'peer-support'], ['mom just diagnosed', 'diagnosis']])('finds the family topic for %s', (q,id) => {
+  expect(searchGuidance(q)[0]?.id).toBe(id)
+})

@@ -25,10 +25,16 @@ export default function App() {
     return () => window.cancelAnimationFrame(frame)
   }, [view, result])
 
+  function openHelp(event: React.MouseEvent<HTMLButtonElement>) {
+    // WebKit does not always focus tapped buttons. Give the dialog a return target.
+    event.currentTarget.focus({ preventScroll: true })
+    setUrgentHelpOpen(true)
+  }
+
   function navigate(nextView: View) {
     setView(nextView)
-    if (nextView !== 'ask') setResult(null)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    setResult(null)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
   function askQuestion(question: string) {
@@ -39,7 +45,7 @@ export default function App() {
 
   function resetQuestion() {
     setResult(null)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
   function openCaregiverExperience() {
@@ -59,15 +65,15 @@ export default function App() {
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header view={view} onNavigate={navigate} onUrgentHelp={() => setUrgentHelpOpen(true)} teamMode={teamMode} onOpenCaregiver={openCaregiverExperience} />
-      {view === 'ask' && !result && <AskView onAsk={askQuestion} onChoose={chooseAnswer} onBuildPlan={() => navigate('plan')} isLoading={false} initialQuestion={query} />}
-      {view === 'ask' && result?.answer && <AnswerView answer={result.answer} onBack={resetQuestion} />}
+      <Header view={view} onNavigate={navigate} onUrgentHelp={openHelp} teamMode={teamMode} onOpenCaregiver={openCaregiverExperience} />
+      {view === 'ask' && !result && <AskView onAsk={askQuestion} onChoose={chooseAnswer} onBuildPlan={() => navigate('plan')} initialQuestion={query} />}
+      {view === 'ask' && result?.answer && <AnswerView answer={result.answer} onBack={resetQuestion} onBuildPlan={() => navigate('plan')} />}
       {view === 'ask' && result && !result.answer && (
-        <GuidanceSearchView question={result.question} matches={result.matches} urgent={result.urgent} onChoose={chooseAnswer} onBack={resetQuestion} onResources={() => navigate('resources')} onUrgentHelp={() => setUrgentHelpOpen(true)} />
+        <GuidanceSearchView question={result.question} matches={result.matches} urgent={result.urgent} onChoose={chooseAnswer} onBack={resetQuestion} onResources={() => navigate('resources')} onUrgentHelp={openHelp} />
       )}
       {view === 'resources' && <ResourcesView />}
       {view === 'review' && <ReviewView />}
-      {view === 'plan' && <PlanBuilder onBack={() => navigate('ask')} onUrgentHelp={() => setUrgentHelpOpen(true)} />}
+      {view === 'plan' && <PlanBuilder onBack={() => navigate('ask')} onUrgentHelp={openHelp} />}
       {!teamMode && <Footer />}
       {!teamMode && <UrgentHelpModal open={urgentHelpOpen} onClose={() => setUrgentHelpOpen(false)} />}
     </div>
