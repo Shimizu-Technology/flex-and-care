@@ -36,5 +36,7 @@ it.each(['Dementia', 'Alzheimer’s', "Alzheimer's disease", 'dementia care'])('
 it('distinguishes missing work from a missing person', () => {
   expect(searchGuidance('I keep missing work and need respite')[0]?.id).toBe('respite')
   expect(hasExplicitDanger('Dad is missing')).toBe(true)
+  expect(hasExplicitDanger('Mom went missing, work called me')).toBe(true)
+  expect(searchGuidance('Mom is missing. Work asked about respite.')).toEqual([])
   expect(hasExplicitDanger('I am missing work because Dad wandered off')).toBe(true)
 })

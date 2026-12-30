@@ -345,7 +345,7 @@ main[tabindex='-1']:focus { outline: none; box-shadow: none; }
 .empty-state { grid-column: 1 / -1; padding: 50px; background: var(--paper); border: 1px dashed var(--line); color: var(--muted); text-align: center; }
 
 .page-heading--review { align-items: center; }
-.review-metric { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; max-width: 190px; margin-left: auto; background: var(--coral); color: white; border-radius: 50%; }
+.review-metric { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; width: 154px; margin-left: auto; background: var(--coral); color: white; border-radius: 50%; }
 .review-metric strong { font-family: 'Iowan Old Style', Baskerville, Georgia, serif; font-size: 62px; font-weight: 400; line-height: 1; }
 .review-metric span { color: white !important; font-size: 10px !important; letter-spacing: .08em !important; }
 .review-workspace { display: grid; grid-template-columns: minmax(260px, .62fr) minmax(0, 1.38fr); margin-top: 32px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
@@ -764,5 +764,6 @@ body:has(.modal-backdrop) { overflow: hidden; }
   .plan-builder-actions .primary-button { padding-inline: 10px; }
   .brand__type strong { font-size: 18px; }
   .brand__type span { letter-spacing: 0; }
+  .urgent-help-button { padding-inline: 4px; gap: 3px; }
   .brand-mark { width: 30px; height: 30px; }
 }
